@@ -2,13 +2,12 @@ package com.victor.album_de_figurinhas.model;
 
 public class Figurinha {
     private long id;
-    private String codgio;
+    private String codigo;
     private String nome;
     private String colecao;
     private int quantidade;
 
     public Figurinha() {
-
     }
 
     public Figurinha(String codigo, String nome, String colecao, int quantidade) {
@@ -22,23 +21,23 @@ public class Figurinha {
         return id;
     }
 
-    public void setID(long id) {
+    public void setId(long id) {
         this.id = id;
     }
 
-    public String getCodgio() {
-        return codgio;
+    public String getCodigo() {
+        return codigo;
     }
 
-    public void setCodgio(String codigo) {
-        this.codgio =  codgio;
+    public void setCodigo(String codigo) {
+        this.codigo = codigo;
     }
 
-    public String getNome(){
+    public String getNome() {
         return nome;
     }
 
-    public void setNome(String nome){
+    public void setNome(String nome) {
         this.nome = nome;
     }
 
@@ -55,7 +54,6 @@ public class Figurinha {
     }
 
     public void setQuantidade(int quantidade) {
-        this.quantidade =  quantidade;
+        this.quantidade = quantidade;
     }
-
 }
