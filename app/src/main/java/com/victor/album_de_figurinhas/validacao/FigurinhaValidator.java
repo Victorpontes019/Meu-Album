@@ -2,11 +2,13 @@ package com.victor.album_de_figurinhas.validacao;
 
 import com.victor.album_de_figurinhas.model.Figurinha;
 
+// Responsavel por validar os dados antes de salvar
 public class FigurinhaValidator {
     public static final int TAMANHO_MAXIMO_CODIGO = 10;
     public static final int TAMANHO_MAXIMO_NOME = 40;
     public static final int QUANTIDADE_MAXIMA = 99;
 
+    // Confere os campos e a quantidade da figurinha
     public void validar(Figurinha figurinha) throws DadosInvalidosException {
         if (figurinha == null) {
             throw new DadosInvalidosException("Nenhuma figurinha foi informada.");
@@ -25,6 +27,7 @@ public class FigurinhaValidator {
         }
     }
 
+    // Converte a quantidade digitada para inteiro
     public int converterNumero(String texto, String nomeCampo) throws DadosInvalidosException {
         if (texto == null || texto.trim().isEmpty()) {
             throw new DadosInvalidosException(nomeCampo + " é obrigatório.");
@@ -37,6 +40,7 @@ public class FigurinhaValidator {
         }
     }
 
+    // Verifica se o campo esta vazio ou passou do limite
     private void exigirTexto(String valor, String nomeCampo, int tamanhoMaximo) throws DadosInvalidosException {
         if (valor == null || valor.trim().isEmpty()) {
             throw new DadosInvalidosException(nomeCampo + " é obrigatório.");

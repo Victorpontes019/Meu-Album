@@ -1,5 +1,6 @@
 package com.victor.album_de_figurinhas.model;
 
+// Guarda os dados de cada figurinha do album
 public class Figurinha {
     private long id;
     private String codigo;
@@ -10,6 +11,7 @@ public class Figurinha {
     public Figurinha() {
     }
 
+    // Construtor usado para cadastrar uma figurinha
     public Figurinha(String codigo, String nome, String colecao, int quantidade) {
         this.codigo = codigo;
         this.nome = nome;
