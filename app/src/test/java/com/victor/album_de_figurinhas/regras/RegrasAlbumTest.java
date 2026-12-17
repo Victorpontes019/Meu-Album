@@ -82,4 +82,14 @@ public class RegrasAlbumTest {
 
         assertEquals(99, f.getQuantidade());
     }
+
+    @Test
+    public void registrarTirada_quantidadeNegativa_lancaExcecao() {
+        Figurinha f = criarFigurinha(-1);
+
+        assertThrows(DadosInvalidosException.class,
+                () -> regras.registrarTirada(f));
+
+        assertEquals(-1, f.getQuantidade());
+    }
 }

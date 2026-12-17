@@ -24,6 +24,9 @@ public class RegrasAlbum {
 
     // Adiciona uma figurinha sem passar do limite
     public void registrarTirada(Figurinha figurinha) throws DadosInvalidosException {
+        if (figurinha.getQuantidade() < 0) {
+            throw new DadosInvalidosException("Quantidade nao pode ser negativa.");
+        }
         if (figurinha.getQuantidade() >= FigurinhaValidator.QUANTIDADE_MAXIMA) {
             throw new DadosInvalidosException("Limite de figurinhas atingido.");
         }

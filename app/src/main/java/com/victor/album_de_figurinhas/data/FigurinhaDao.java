@@ -34,6 +34,7 @@ public class FigurinhaDao {
      * @throws BancoException se ocorrer erro ao cadastrar
      */
     public long inserir(Figurinha figurinha) throws BancoException {
+        verificarDuplicada(figurinha, 0);
         try {
             long id = bancoHelper.getWritableDatabase().insertOrThrow(
                     BancoHelper.TABELA_FIGURINHAS, null, criarValores(figurinha));
@@ -96,6 +97,7 @@ public class FigurinhaDao {
      * @throws BancoException se nao conseguir atualizar
      */
     public void atualizar(Figurinha figurinha) throws BancoException {
+        verificarDuplicada(figurinha, figurinha.getId());
         int linhasAlteradas;
 
         try {
@@ -166,5 +168,35 @@ public class FigurinhaDao {
     private BancoException tratarErro(String mensagem, Throwable causa) {
         Log.e(TAG, mensagem, causa);
         return new BancoException(mensagem, causa);
+    }
+
+    // Impede cadastrar a mesma figurinha duas vezes na mesma colecao
+    private void verificarDuplicada(Figurinha figurinha, long idIgnorado)
+            throws BancoException {
+
+        String filtro = BancoHelper.COLUNA_CODIGO + " = ? COLLATE NOCASE AND "
+                + BancoHelper.COLUNA_COLECAO + " = ? COLLATE NOCASE AND "
+                + BancoHelper.COLUNA_ID + " <> ?";
+
+        String[] argumentos = {
+                figurinha.getCodigo().trim(),
+                figurinha.getColecao().trim(),
+                String.valueOf(idIgnorado)
+        };
+
+        try (Cursor cursor = bancoHelper.getReadableDatabase().query(
+                BancoHelper.TABELA_FIGURINHAS,
+                null, filtro, argumentos,
+                null, null, null)) {
+
+            if (cursor.moveToFirst()) {
+                throw tratarErro(
+                        "Esta figurinha ja existe nesta colecao. Altere a quantidade no album.",
+                        null);
+            }
+
+        } catch (SQLException e) {
+            throw tratarErro("Erro ao verificar figurinha duplicada.", e);
+        }
     }
 }
