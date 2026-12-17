@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="verde_album">#2E7D32</color>
+    <color name="laranja_repetida">#EF6C00</color>
+    <color name="cinza_falta">#757575</color>
+    <color name="vermelho_excluir">#C62828</color>
+    <color name="texto_claro">#FFFFFF</color>
+</resources>

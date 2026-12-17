@@ -1,3 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Album_de_Figurinhas</string>
+    <string name="app_name">Meu Álbum</string>
+    <string name="resumo_album">%1$d coladas • %2$d faltando • %3$d p/ trocar</string>
+    <string name="lista_vazia">Seu álbum está vazio.\nToque no + para começar.</string>
+    <string name="botao_nova">Cadastrar figurinha</string>
+    <string name="item_quantidade">Você tem: %1$d</string>
+    <string name="selo_repetida">REPETIDA ×%1$d</string>
+    <string name="selo_falta">FALTA</string>
+    <string name="botao_mais_uma">+1</string>
+    <string name="botao_trocar">Trocar</string>
+    <string name="msg_troca_registrada">Troca da %1$s registrada!</string>
+
+    <string name="titulo_nova">Nova figurinha</string>
+    <string name="titulo_editar">Editar figurinha</string>
+    <string name="campo_codigo">Código (ex.: A01)</string>
+    <string name="campo_nome">Nome</string>
+    <string name="campo_colecao">Coleção</string>
+    <string name="campo_quantidade">Quantidade</string>
+    <string name="ajuda_quantidade">0 = falta | 1 = colada | 2 ou mais = repetida</string>
+    <string name="botao_salvar">Salvar</string>
+    <string name="botao_excluir">Excluir</string>
+    <string name="botao_cancelar">Cancelar</string>
+    <string name="msg_salva">Figurinha salva!</string>
+    <string name="msg_excluida">Figurinha excluída.</string>
+    <string name="titulo_confirmar_exclusao">Excluir figurinha?</string>
+    <string name="msg_confirmar_exclusao">Deseja excluir a figurinha %1$s?</string>
+    <string name="erro_figurinha_nao_encontrada">Figurinha não encontrada.</string>
 </resources>
